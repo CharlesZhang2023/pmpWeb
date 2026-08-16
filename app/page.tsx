@@ -32,6 +32,9 @@ const members: Member[] = [
   { name: "李铭皓", line: "无锡 · Business", image: "/members/li-minghao.jpg", categories: ["探索", "运动", "游戏"], tags: ["航模", "阅读", "游泳"], intro: "兴趣横跨航模、旅行、阅读、轻音乐和游戏，也会打羽毛球、游泳。偶尔研究历史与哲学，对人文社科很有兴趣。" },
   { name: "马颢旖", line: "电影 · 旅行 · 户外", image: "/members/ma-haoyi.jpg", categories: ["探索", "运动", "创作"], tags: ["旅行", "摄影", "冲浪"], intro: "性格开朗，期待认识更多有趣的朋友。喜欢电影和旅行，养了一只猫叫熊仔，也在尝试冲浪、攀岩、桨板与游泳等新爱好。" },
   { name: "张铭萱", line: "西安 · Business & Management", image: "/members/zhang-mingxuan.jpg", categories: ["游戏", "音乐", "创作"], tags: ["电影", "漫画", "小动物"], intro: "来自西安的 INTP，平常喜欢电影和音乐，有空也会看漫画、打游戏。非常喜欢小动物，家里有一只猫和两只小鸡。" },
+  { name: "黄政霖", english: "Andy", line: "香港 × 上海 · ENGG + AI", image: "/members/huang-zhenglin.jpg", categories: ["音乐", "游戏", "创作", "探索", "运动"], tags: ["指弹吉他", "军模", "摄影"], intro: "出生于香港、在上海长大，就读 Engineering with AI。喜欢指弹吉他、军模和拍摄建筑与交通工具，也玩 DCS World、CS2、东方 Project 和 Minecraft；闲时会做饭、骑车或在城市里随意游走。" },
+  { name: "俞雅萱", line: "苏州 · MAEC", image: "/members/yu-yaxuan.jpg", categories: ["音乐", "运动", "游戏"], tags: ["钢琴", "羽毛球", "滑板"], intro: "来自苏州的 ESFJ，爱好广泛：钢琴、羽毛球、舞蹈、围棋和滑板都愿意玩。还想尝试更多运动和乐器，游戏方面也欢迎大家随时组队。" },
+  { name: "厉米馨", line: "上海 · ENGG + AI", image: "/members/li-mixin.jpg", categories: ["游戏", "探索"], tags: ["Steam", "番剧", "密室"], intro: "来自上海，A-Level 背景，是 ENGG + AI 的 ENFJ 新生。喜欢 Steam 游戏、番剧、剧本杀和密室，也会关注二次元、内娱与韩娱，欢迎大家来找她玩。" },
 ];
 
 const filters = ["全部", "音乐", "运动", "探索", "创作", "游戏"];
@@ -59,18 +62,18 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow"><span /> CLASS OF 2030 · NEW BEGINNINGS</p>
           <h1>“12”<br /><em>生笑！</em></h1>
-          <p className="hero-note">十九种性格，同一个新起点。<br />在山海之间，开始我们的科大故事。</p>
+          <p className="hero-note">二十二种性格，同一个新起点。<br />在山海之间，开始我们的科大故事。</p>
         </div>
         <div className="hero-mark" aria-hidden="true">
           <span>1</span><span>2</span>
-          <small>十九位新生<br />一个大家庭</small>
+          <small>二十二位新生<br />一个大家庭</small>
         </div>
       </section>
 
       <section className="manifesto" aria-label="团队介绍">
         <p>FROM EVERYWHERE</p>
         <h2>来自不同城市，奔赴同一片山海。</h2>
-        <div className="stats"><span><b>19</b> 位新生</span><span><b>14+</b> 座城市</span><span><b>∞</b> 种可能</span></div>
+        <div className="stats"><span><b>22</b> 位新生</span><span><b>14+</b> 座城市</span><span><b>∞</b> 种可能</span></div>
       </section>
 
       <section className="members" id="members">

@@ -25,13 +25,13 @@ A hand-drawn digital yearbook for HKUST freshman Group 12
 
 ### 关于项目
 
-pmpWeb 是一个展示 HKUST 新生 12 组成员的单页网站。项目将 19 位成员的自我介绍整理成可浏览的兴趣档案，并以横线本、手写字、贴纸、胶带和错落照片构成校园手账风格。
+pmpWeb 是一个展示 HKUST 新生 12 组成员的单页网站。项目将 22 位成员的自我介绍整理成可浏览的兴趣档案，并以横线本、手写字、贴纸、胶带和错落照片构成校园手账风格。
 
 网站的目标很简单：让大家在正式见面之前，先通过城市、专业和兴趣找到彼此的共同点。
 
 ### 功能特色
 
-- 展示 19 位成员的照片、专业背景、兴趣标签与个人简介
+- 展示 22 位成员的照片、专业背景、兴趣标签与个人简介
 - 按音乐、运动、探索、创作和游戏筛选成员
 - 点击成员卡片查看完整介绍和原始自我介绍页面
 - 响应式布局，适配桌面与移动设备
@@ -90,13 +90,13 @@ docs/
 
 ### About
 
-pmpWeb is a single-page member showcase for HKUST freshman Group 12. It turns introductions from 19 students into a browsable collection of profiles, presented as a hand-drawn campus scrapbook with ruled paper, marker lettering, stickers, tape, and casually arranged photo cards.
+pmpWeb is a single-page member showcase for HKUST freshman Group 12. It turns introductions from 22 students into a browsable collection of profiles, presented as a hand-drawn campus scrapbook with ruled paper, marker lettering, stickers, tape, and casually arranged photo cards.
 
 Its purpose is simple: help everyone discover shared cities, programs, and interests before meeting on campus.
 
 ### Highlights
 
-- Profiles for 19 members with photos, academic background, interests, and short introductions
+- Profiles for 22 members with photos, academic background, interests, and short introductions
 - Interest filters for music, sports, exploration, creativity, and games
 - Expandable member cards with original introduction pages
 - Responsive layouts for desktop and mobile
