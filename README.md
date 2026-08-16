@@ -56,10 +56,22 @@ npm install
 npm run dev
 ```
 
+添加或替换成员图片后，可以重新生成卡片缩略图：
+
+```bash
+npm run images:thumbs
+```
+
 打开终端显示的本地地址即可预览。生产构建：
 
 ```bash
 npm run build
+```
+
+构建会同时生成可直接托管的静态产物 `dist/client`。如需打包为轻量静态容器：
+
+```bash
+docker build -f Dockerfile.static -t pmpweb-static .
 ```
 
 ### 主要目录
@@ -121,10 +133,22 @@ npm install
 npm run dev
 ```
 
+After adding or replacing profile images, regenerate the card thumbnails:
+
+```bash
+npm run images:thumbs
+```
+
 Open the local URL printed in the terminal. To create a production build:
 
 ```bash
 npm run build
+```
+
+The build also produces a directly hostable static artifact at `dist/client`. To package it as a lightweight static container:
+
+```bash
+docker build -f Dockerfile.static -t pmpweb-static .
 ```
 
 ### Project Structure

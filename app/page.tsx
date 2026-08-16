@@ -37,6 +37,7 @@ const groupParents: Member[] = [
 ];
 
 const identityClass = (identity: string) => identity === "组女" ? "identity-girl" : identity === "组仔" ? "identity-boy" : "identity-parent";
+const thumbnailFor = (image: string) => image.replace(/^\/(members|parents)\//, "/thumbs/$1/").replace(/\.(?:jpe?g|png)$/i, ".webp");
 
 const members: Member[] = [
   { name: "朱翌", identity: "组仔", line: "深圳 · 物理学梦想家", image: "/members/zhu-yi.jpg", categories: ["音乐", "运动"], tags: ["双簧管", "游泳", "写歌"], intro: "来自深圳中学，想成为一名拓宽科学认知边界的物理学家。会吹双簧管，也爱弹琴写歌；陆上运动不太擅长，但把运动天赋都点在了游泳上。" },
@@ -65,6 +66,39 @@ const members: Member[] = [
 ];
 
 const filters = ["全部", "音乐", "运动", "探索", "创作", "游戏"];
+
+function ProgressiveProfileImage({ member }: { member: Member }) {
+  const thumbnail = thumbnailFor(member.image);
+  const [source, setSource] = useState(thumbnail);
+  const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
+
+  useEffect(() => {
+    let active = true;
+
+    const fullImage = new window.Image();
+    fullImage.decoding = "async";
+    fullImage.onload = () => {
+      fullImage.decode().catch(() => undefined).finally(() => {
+        if (active) {
+          setSource(member.image);
+          setStatus("loaded");
+        }
+      });
+    };
+    fullImage.onerror = () => active && setStatus("error");
+    fullImage.src = member.image;
+
+    return () => { active = false; };
+  }, [member.image, thumbnail]);
+
+  return (
+    <div className="progressive-image">
+      <img key={source} src={source} alt={`${member.name} 的完整自我介绍`} decoding="async" />
+      {status === "loading" && <span className="image-loading-label" aria-live="polite">高清图加载中…</span>}
+      {status === "error" && <span className="image-loading-label image-loading-error">暂时显示缩略图</span>}
+    </div>
+  );
+}
 
 export default function Home() {
   const [filter, setFilter] = useState("全部");
@@ -113,7 +147,7 @@ export default function Home() {
           {groupParents.map((member, index) => (
             <button className="member-card family-card" key={`${member.identity}-${member.name}`} onClick={() => setSelected(member)} aria-label={`查看${member.identity} ${member.name} 的详细介绍`}>
               <div className="portrait-wrap">
-                <img src={member.image} alt="" />
+                <img src={thumbnailFor(member.image)} alt="" loading={index < 3 ? "eager" : "lazy"} decoding="async" fetchPriority={index < 3 ? "high" : "auto"} />
                 <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="open-label">READ MORE ↗</span>
               </div>
@@ -140,7 +174,7 @@ export default function Home() {
             return (
               <button className="member-card" key={member.name} onClick={() => setSelected(member)} aria-label={`查看 ${member.name} 的详细介绍`}>
                 <div className="portrait-wrap">
-                  <img src={member.image} alt="" />
+                  <img src={thumbnailFor(member.image)} alt="" loading="lazy" decoding="async" />
                   <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
                   <span className="open-label">READ MORE ↗</span>
                 </div>
@@ -164,7 +198,7 @@ export default function Home() {
         <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setSelected(null)}>
           <section className="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
             <button className="modal-close" onClick={() => setSelected(null)} aria-label="关闭介绍">×</button>
-            <div className="modal-image"><img src={selected.image} alt={`${selected.name} 的完整自我介绍`} /></div>
+            <div className="modal-image"><ProgressiveProfileImage key={selected.image} member={selected} /></div>
             <div className="modal-copy">
               <p className="kicker modal-kicker"><span className={`identity-badge ${identityClass(selected.identity)}`}>{selected.identity}</span> HELLO, I AM</p>
               <h2 id="profile-title">{selected.name}<small>{selected.english}</small></h2>
