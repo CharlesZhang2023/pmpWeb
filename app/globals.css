@@ -57,7 +57,7 @@ h1 em:after { content:""; position:absolute; left:-2%; right:-4%; bottom:-8px; h
 .portrait-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }
 .member-card:hover img { transform:scale(1.025); }
 .identity-badge { display:inline-grid; place-items:center; padding:6px 10px; color:var(--ink); border:2px solid var(--ink); box-shadow:2px 2px 0 var(--ink); font-family:"Kaiti SC",KaiTi,"STKaiti",cursive; font-size:14px; font-weight:700; line-height:1; white-space:nowrap; transform:rotate(-5deg); }
-.portrait-wrap>.identity-badge { position:absolute; z-index:1; top:11px; left:11px; }
+.portrait-wrap>.identity-badge { position:absolute; z-index:1; right:11px; bottom:11px; }
 .identity-boy { background:#c9e5f2; }
 .identity-girl { background:#f7d1ca; transform:rotate(4deg); }
 .card-number { position:absolute; top:11px; right:11px; display:grid; place-items:center; width:40px; height:38px; border:2px solid var(--ink); border-radius:47% 53% 50% 45%; background:var(--gold); box-shadow:2px 2px 0 var(--ink); font-family:"Comic Sans MS",cursive; font-size:12px; font-weight:800; transform:rotate(6deg); }
