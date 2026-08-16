@@ -67,6 +67,93 @@ const members: Member[] = [
 
 const filters = ["全部", "音乐", "运动", "探索", "创作", "游戏"];
 
+type NetworkInformationLike = {
+  saveData?: boolean;
+  effectiveType?: string;
+};
+
+type IdleSchedulerWindow = Window & {
+  requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+  cancelIdleCallback?: (handle: number) => void;
+};
+
+function useProgressiveImagePreload() {
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
+    const effectiveType = connection?.effectiveType;
+    const isSlowConnection = effectiveType === "slow-2g" || effectiveType === "2g";
+
+    if (connection?.saveData || isSlowConnection) return;
+
+    const profiles = [...groupParents, ...members];
+    const remainingThumbnails = profiles.slice(3).map((profile) => thumbnailFor(profile.image));
+    const shouldPreloadOriginals = !effectiveType || effectiveType === "4g";
+    const queue = shouldPreloadOriginals
+      ? [...remainingThumbnails, ...profiles.map((profile) => profile.image)]
+      : remainingThumbnails;
+    const schedulerWindow = window as IdleSchedulerWindow;
+
+    let stopped = false;
+    let idleHandle: number | undefined;
+    let timeoutHandle: number | undefined;
+    let activeImage: HTMLImageElement | undefined;
+
+    const scheduleNext = (delay = 0) => {
+      if (stopped || queue.length === 0) return;
+
+      if (delay > 0) {
+        timeoutHandle = window.setTimeout(() => scheduleNext(), delay);
+      } else if (schedulerWindow.requestIdleCallback) {
+        idleHandle = schedulerWindow.requestIdleCallback(loadNext, { timeout: 2_000 });
+      } else {
+        timeoutHandle = window.setTimeout(loadNext, 300);
+      }
+    };
+
+    const loadNext = () => {
+      if (stopped) return;
+      if (document.hidden) {
+        scheduleNext(1_000);
+        return;
+      }
+
+      const source = queue.shift();
+      if (!source) return;
+
+      const image = new window.Image();
+      let finished = false;
+      activeImage = image;
+      image.decoding = "async";
+
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        image.onload = null;
+        image.onerror = null;
+        activeImage = undefined;
+        scheduleNext(180);
+      };
+
+      image.onload = finish;
+      image.onerror = finish;
+      image.src = source;
+      if (image.complete) finish();
+    };
+
+    scheduleNext();
+
+    return () => {
+      stopped = true;
+      if (idleHandle !== undefined) schedulerWindow.cancelIdleCallback?.(idleHandle);
+      if (timeoutHandle !== undefined) window.clearTimeout(timeoutHandle);
+      if (activeImage) {
+        activeImage.onload = null;
+        activeImage.onerror = null;
+      }
+    };
+  }, []);
+}
+
 function ProgressiveProfileImage({ member }: { member: Member }) {
   const thumbnail = thumbnailFor(member.image);
   const [source, setSource] = useState(thumbnail);
@@ -103,6 +190,7 @@ function ProgressiveProfileImage({ member }: { member: Member }) {
 export default function Home() {
   const [filter, setFilter] = useState("全部");
   const [selected, setSelected] = useState<Member | null>(null);
+  useProgressiveImagePreload();
   const visible = useMemo(() => filter === "全部" ? members : members.filter((member) => member.categories.includes(filter)), [filter]);
 
   useEffect(() => {
