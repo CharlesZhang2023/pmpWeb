@@ -1,100 +1,148 @@
-# vinext-starter
+<a id="top"></a>
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+<div align="center">
 
-## Prerequisites
+# pmpWeb · HKUST 新生 12 组
 
-- Node.js `>=22.13.0`
+### “12”生笑！· Meet Group 12
 
-## Quick Start
+一份写给 HKUST 新生 12 组的手绘校园纪念册<br />
+A hand-drawn digital yearbook for HKUST freshman Group 12
+
+**[中文](#zh-cn) · [English](#english-version)**
+
+[线上网站 / Live Site](https://hkust-group-12-2030.charles2023.chatgpt.site)
+
+</div>
+
+![HKUST 新生 12 组网站首页截图](docs/site-preview.png)
+
+---
+
+<a id="zh-cn"></a>
+
+## 中文
+
+### 关于项目
+
+pmpWeb 是一个展示 HKUST 新生 12 组成员的单页网站。项目将 19 位成员的自我介绍整理成可浏览的兴趣档案，并以横线本、手写字、贴纸、胶带和错落照片构成校园手账风格。
+
+网站的目标很简单：让大家在正式见面之前，先通过城市、专业和兴趣找到彼此的共同点。
+
+### 功能特色
+
+- 展示 19 位成员的照片、专业背景、兴趣标签与个人简介
+- 按音乐、运动、探索、创作和游戏筛选成员
+- 点击成员卡片查看完整介绍和原始自我介绍页面
+- 响应式布局，适配桌面与移动设备
+- 支持键盘焦点、`Esc` 关闭详情和减少动画偏好
+- 手绘校园纪念册视觉与专属社交分享封面
+
+### 技术栈
+
+- React 19 + TypeScript
+- vinext + Vite
+- Tailwind CSS 4 基础设施与项目自定义 CSS
+- OpenAI Sites / Cloudflare Workers 部署
+
+### 本地运行
+
+需要 Node.js `>=22.13.0`。
 
 ```bash
+git clone https://github.com/CharlesZhang2023/pmpWeb.git
+cd pmpWeb
 npm install
 npm run dev
+```
+
+打开终端显示的本地地址即可预览。生产构建：
+
+```bash
 npm run build
 ```
 
-This starter does not use `wrangler.jsonc`.
+### 主要目录
 
-## Included Shape
-
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
-
-## Workspace Auth Headers
-
-Signed-in visitors receive both `oai-authenticated-user-id` and `oai-authenticated-user-email`. Private Sites require every visitor to sign in; public Sites may also have anonymous visitors, for whom neither header is present.
-
-The user ID is stable for the same user on the same Site and different across Sites. Email and name are intended for display or contact purposes.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const userId = requestHeaders.get("oai-authenticated-user-id");
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+```text
+app/
+├── layout.tsx          # 页面元数据与全局布局
+├── page.tsx            # 成员数据、筛选与详情交互
+└── globals.css         # 手绘纪念册视觉与响应式样式
+public/
+├── members/            # 成员介绍图片
+└── og.png              # 社交分享封面
+docs/
+└── site-preview.png    # README 网站截图
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+### 隐私说明
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+本项目包含小组成员的照片和个人介绍，仅应用于小组展示与交流。复制、公开或二次传播相关内容前，请先获得成员同意。线上网站目前采用私密访问。
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
+<p align="right"><a href="#top">返回顶部 ↑</a></p>
 
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
+---
 
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
+<a id="english-version"></a>
 
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
+## English
 
-## Useful Commands
+### About
 
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
+pmpWeb is a single-page member showcase for HKUST freshman Group 12. It turns introductions from 19 students into a browsable collection of profiles, presented as a hand-drawn campus scrapbook with ruled paper, marker lettering, stickers, tape, and casually arranged photo cards.
 
-## Learn More
+Its purpose is simple: help everyone discover shared cities, programs, and interests before meeting on campus.
 
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+### Highlights
+
+- Profiles for 19 members with photos, academic background, interests, and short introductions
+- Interest filters for music, sports, exploration, creativity, and games
+- Expandable member cards with original introduction pages
+- Responsive layouts for desktop and mobile
+- Keyboard focus, `Esc`-to-close behavior, and reduced-motion support
+- A distinctive hand-drawn yearbook identity and matching social preview card
+
+### Tech Stack
+
+- React 19 + TypeScript
+- vinext + Vite
+- Tailwind CSS 4 infrastructure with project-specific CSS
+- OpenAI Sites / Cloudflare Workers deployment
+
+### Run Locally
+
+Node.js `>=22.13.0` is required.
+
+```bash
+git clone https://github.com/CharlesZhang2023/pmpWeb.git
+cd pmpWeb
+npm install
+npm run dev
+```
+
+Open the local URL printed in the terminal. To create a production build:
+
+```bash
+npm run build
+```
+
+### Project Structure
+
+```text
+app/
+├── layout.tsx          # Metadata and global layout
+├── page.tsx            # Member data, filtering, and profile interactions
+└── globals.css         # Scrapbook styling and responsive rules
+public/
+├── members/            # Member introduction images
+└── og.png              # Social sharing artwork
+docs/
+└── site-preview.png    # Website screenshot used in this README
+```
+
+### Privacy
+
+This project contains member photos and personal introductions intended for group presentation and communication. Please obtain consent before copying, publishing, or redistributing this content. The deployed website currently uses private access.
+
+<p align="right"><a href="#top">Back to top ↑</a></p>
