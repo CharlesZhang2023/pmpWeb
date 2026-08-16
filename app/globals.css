@@ -56,6 +56,10 @@ h1 em:after { content:""; position:absolute; left:-2%; right:-4%; bottom:-8px; h
 .portrait-wrap { position:relative; aspect-ratio:16/9; overflow:hidden; background:#d8d3c7; border:2px solid var(--ink); }
 .portrait-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }
 .member-card:hover img { transform:scale(1.025); }
+.identity-badge { display:inline-grid; place-items:center; padding:6px 10px; color:var(--ink); border:2px solid var(--ink); box-shadow:2px 2px 0 var(--ink); font-family:"Kaiti SC",KaiTi,"STKaiti",cursive; font-size:14px; font-weight:700; line-height:1; white-space:nowrap; transform:rotate(-5deg); }
+.portrait-wrap>.identity-badge { position:absolute; z-index:1; top:11px; left:11px; }
+.identity-boy { background:#c9e5f2; }
+.identity-girl { background:#f7d1ca; transform:rotate(4deg); }
 .card-number { position:absolute; top:11px; right:11px; display:grid; place-items:center; width:40px; height:38px; border:2px solid var(--ink); border-radius:47% 53% 50% 45%; background:var(--gold); box-shadow:2px 2px 0 var(--ink); font-family:"Comic Sans MS",cursive; font-size:12px; font-weight:800; transform:rotate(6deg); }
 .open-label { position:absolute; left:12px; bottom:11px; padding:8px 10px; color:var(--paper); background:var(--red); border:2px solid var(--ink); box-shadow:2px 2px 0 var(--ink); font-size:9px; font-weight:800; letter-spacing:.12em; opacity:0; transform:translateY(5px) rotate(-2deg); transition:opacity .25s ease,transform .25s ease; }
 .member-card:hover .open-label,.member-card:focus-visible .open-label { opacity:1; transform:none; }
@@ -78,6 +82,8 @@ footer p { margin:0; font-size:11px; line-height:1.65; font-weight:700; letter-s
 .modal-image { align-self:center; padding:28px; background:#efe7ce; border-right:2px dashed rgba(23,58,89,.38); }
 .modal-image img { display:block; width:100%; height:auto; border:2px solid var(--ink); box-shadow:6px 6px 0 var(--ink); transform:rotate(-1deg); }
 .modal-copy { display:flex; flex-direction:column; justify-content:center; padding:70px 46px 48px; }
+.modal-kicker { display:flex; align-items:center; gap:12px; }
+.modal-kicker .identity-badge { color:var(--ink); letter-spacing:0; }
 .modal-copy h2 { margin:10px 0 4px; font-family:"Kaiti SC",KaiTi,"STKaiti",cursive; font-size:50px; font-weight:700; }
 .modal-copy h2 small { display:block; margin-top:8px; color:var(--blue); font-family:Arial,sans-serif; font-size:12px; font-weight:700; letter-spacing:.12em; }
 .modal-line { margin:10px 0 28px; color:rgba(9,38,61,.6); font-size:12px; }
