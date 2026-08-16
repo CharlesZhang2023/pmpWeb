@@ -5,13 +5,38 @@ import { useEffect, useMemo, useState } from "react";
 type Member = {
   name: string;
   english?: string;
-  identity: "组仔" | "组女";
+  identity: string;
   line: string;
   image: string;
   categories: string[];
   tags: string[];
   intro: string;
 };
+
+const groupParents: Member[] = [
+  { name: "范峻恺", identity: "大爸爸", line: "长沙 · COMP", image: "/parents/fan-junkai.jpg", categories: ["运动", "探索", "游戏"], tags: ["跑步", "阅读", "围棋"], intro: "来自长沙、就读 COMP 的 ENFJ。喜欢跑步、徒步、旅行和自然风景，也爱小说、诗歌、羽毛球、乒乓球与围棋；亲和好聊，欢迎大家随时来问问题。" },
+  { name: "薛贝琳", identity: "大妈妈", line: "南京 · MATH", image: "/parents/xue-beilin.jpg", categories: ["创作", "运动", "音乐", "探索"], tags: ["跳舞", "摄影", "演唱会"], intro: "来自南京、就读 MATH 的 ENFP。爱跳舞、摄影、旅行和剪视频，也喜欢羽毛球、演唱会与音乐节；经常出现在组桌、海边和球场，消息基本秒回。" },
+  { name: "陈梓熙", identity: "小爸爸", line: "Engineering", image: "/parents/chen-zixi.jpg", categories: ["运动", "游戏"], tags: ["篮球", "桌游", "破冰游戏"], intro: "工学院学生，最喜欢打篮球，闲暇时会玩游戏放松。精通各种破冰小游戏，也热衷桌游，希望和大家快速熟悉、一起玩成一片。" },
+  { name: "陈修杰", identity: "小爸爸", line: "IEDA · 粤语交流", image: "/parents/chen-xiujie.jpg", categories: ["音乐", "运动", "游戏", "探索"], tags: ["唱歌", "乒乓球", "心理学"], intro: "就读 IEDA，熟悉香港生活并会讲粤语。喜欢独唱与合唱、乒乓球、游戏、聊天和爬山，也对心理学感兴趣，欢迎大家来深入交流。" },
+  { name: "田佳晨", identity: "小妈妈", line: "北京 · ECOF", image: "/parents/tian-jiachen.jpg", categories: ["运动", "探索", "创作"], tags: ["跑步", "City Walk", "音乐剧"], intro: "就读商学院 ECOF，毕业于北京二中。喜欢跑步、骑车、徒步与健身，也爱 City Walk、逛展、博物馆、话剧和音乐剧，还是健康食谱与深圳觅食达人。" },
+  { name: "段蕴珂", identity: "小妈妈", line: "昆明 · CPEG", image: "/parents/duan-yunke.jpg", categories: ["音乐", "游戏", "探索"], tags: ["旅行", "音乐", "第五人格"], intro: "来自昆明、就读 CPEG，IB 背景。喜欢旅行、说唱、日音与欧美音乐，也玩第五人格和 Steam 游戏、看番；性格温和细腻，有疑难问题都可以找她。" },
+  { name: "蒋金庭", identity: "组local", line: "Science A + AI", image: "/parents/jiang-jinting.jpg", categories: ["创作", "探索"], tags: ["推理小说", "国画", "书店"], intro: "就读 Science (Group A) + AI。喜欢推理小说，熟悉九龙和港岛的小书店；擅长国画花鸟，也欢迎大家借画具、一起画画或交流艺术。" },
+  { name: "计蕴萌", identity: "组姨", line: "江苏 · LIFS", image: "/parents/ji-yunmeng.jpg", categories: ["音乐", "游戏", "探索"], tags: ["K-pop", "麻将", "跳舞"], intro: "来自江苏、就读 LIFS 的 ENTJ。喜欢 K-pop、旅行探店、麻将、桌游、跳舞和游戏，欢迎一起旅游出片、练舞或约麻将局。" },
+  { name: "晏智翔", identity: "组叔", line: "长沙 · Computer Science", image: "/parents/yan-zhixiang.jpg", categories: ["运动", "音乐", "创作", "游戏"], tags: ["徒步", "健身", "摄影"], intro: "来自长沙、就读 Computer Science。喜欢徒步、健身和篮球，最近想学摄影；也听周杰伦、方大同、陶喆等音乐，工院或计算机选课问题都可以问他。" },
+  { name: "陈思宇", identity: "组叔", line: "ECE · Local", image: "/parents/chen-siyu.jpg", categories: ["创作", "音乐", "游戏", "探索"], tags: ["摄影", "City Walk", "历史哲学"], intro: "也可以叫味精，就读 ECE。喜欢历史与哲学、街头摄影和 City Walk，也看番、玩游戏，音乐涉猎从古典到后朋；可以一起扫街或爬山。" },
+  { name: "杨梓玥", identity: "组姨", line: "CBE", image: "/parents/yang-ziyue.jpg", categories: ["运动", "音乐", "创作", "探索"], tags: ["跑步", "钢琴", "摄影"], intro: "就读 CBE 的 ENFP，热爱交朋友。喜欢跑步、游泳、羽毛球和钢琴，也爱欧美音乐、摄影与美食探店；关于 CBE 专业和课程可以来交流。" },
+  { name: "姚伟文", identity: "组叔", line: "南京 · PHYS", image: "/parents/yao-weiwen.jpg", categories: ["游戏", "探索", "创作"], tags: ["单机游戏", "历史", "棋子涂装"], intro: "就读 PHYS，自我身份认同是南京。偏爱历史与游戏相关话题，是重度单机爱好者；平时也会涂棋子、读历史闲书，享受安静独处。" },
+  { name: "张莜然", identity: "组姨", line: "上海 · Business", image: "/parents/zhang-youran.jpg", categories: ["运动", "探索", "创作"], tags: ["跳舞", "网球", "烘焙"], intro: "来自上海的商学院 Year 2 学生。喜欢跳舞、网球、羽毛球和旅行，也爱烹饪烘焙与美食探店；有任何问题都可以轻松来找她。" },
+  { name: "楊鈞博", identity: "组叔", line: "粤语 · UROP", image: "/parents/yang-junbo.jpg", categories: ["运动", "游戏", "探索"], tags: ["阅读", "越野徒步", "UROP"], intro: "大家也可以叫他古菌。喜欢和朋友聊天、爬山、非 FPS 游戏、阅读和运动，会讲粤语；有学业或 UROP 问题欢迎交流，也组织人文社科群和郊游群。" },
+  { name: "华祎辰", english: "Emily", identity: "组姨", line: "上海 · MATH", image: "/parents/hua-yichen.jpg", categories: ["音乐", "创作", "探索"], tags: ["K-pop", "花滑", "画画"], intro: "来自上海、就读 MATH 的 ENFP，非常喜欢答疑解惑。追 K-pop、看花滑，也常画画、看电影和追剧，在科大遇到问题可以随时找她。" },
+  { name: "董國馨", identity: "组姨", line: "佛山 · IEDA", image: "/parents/dong-guoxin.jpg", categories: ["音乐", "探索"], tags: ["爵士舞", "韩舞", "粤语"], intro: "在广东佛山长大、就读 IEDA，DSE 入学。会听粤语，性格好相处也喜欢聊天；爱跳爵士舞和韩舞，欢迎一起练舞、扒舞或抢舞蹈室。" },
+  { name: "王霖键", identity: "组叔", line: "香港 · SCI A / PHYS", image: "/parents/wang-linjian.jpg", categories: ["游戏", "运动", "探索"], tags: ["天文", "ACG", "观鸟"], intro: "来自香港、就读 SCI A PHYS，计划向天文方向发展。兴趣从 ACG、观鸟、时政到游戏，也会游泳、打网球和羽毛球；欢迎在饭堂、图书馆或 LG3 野生捕获。" },
+  { name: "冯馨冉", identity: "组姨", line: "青岛 · MATH", image: "/parents/feng-xinran.jpg", categories: ["运动", "音乐", "创作"], tags: ["羽毛球", "摄影", "听歌"], intro: "来自青岛、就读 MATH，生人面前偏 I、熟悉后会变 E。喜欢羽毛球、听歌和摄影，很期待在科大认识大家、成为好朋友。" },
+  { name: "林霆朗", identity: "组爷爷", line: "福建 · Information Systems", image: "/parents/lin-tinglang.jpg", categories: ["音乐", "运动", "探索"], tags: ["唱歌", "乒乓球", "海边活动"], intro: "来自福建、就读商学院信息系统，也可以叫逸朗。喜欢唱歌、聊天和乒乓球，还组织每周五晚的海边音乐活动；不开心时也欢迎来聊聊。" },
+  { name: "胡倩仪", identity: "组奶奶", line: "EVMT", image: "/parents/hu-qianyi.jpg", categories: ["运动", "探索"], tags: ["爬山", "旅行", "聊天"], intro: "就读环境管理与科技 EVMT。喜欢爬山、亲近自然和探索新地方，也很享受旅行与聊天；期待和大家一起参加活动、创造美好回忆。" },
+];
+
+const identityClass = (identity: string) => identity === "组女" ? "identity-girl" : identity === "组仔" ? "identity-boy" : "identity-parent";
 
 const members: Member[] = [
   { name: "朱翌", identity: "组仔", line: "深圳 · 物理学梦想家", image: "/members/zhu-yi.jpg", categories: ["音乐", "运动"], tags: ["双簧管", "游泳", "写歌"], intro: "来自深圳中学，想成为一名拓宽科学认知边界的物理学家。会吹双簧管，也爱弹琴写歌；陆上运动不太擅长，但把运动天赋都点在了游泳上。" },
@@ -80,7 +105,29 @@ export default function Home() {
 
       <section className="members" id="members">
         <div className="section-heading">
-          <div><p className="kicker">MEET THE CREW</p><h2>认识 12 组</h2></div>
+          <div><p className="kicker">MEET THE FAMILY</p><h2>认识组家长</h2></div>
+          <p>从组 mentor 到组 helper，学长学姐们会陪伴大家适应科大生活。<br />点击卡片，认识 12 组的家长们。</p>
+        </div>
+        <p className="family-count">20 GROUP FAMILY</p>
+        <div className="member-grid family-grid">
+          {groupParents.map((member, index) => (
+            <button className="member-card family-card" key={`${member.identity}-${member.name}`} onClick={() => setSelected(member)} aria-label={`查看${member.identity} ${member.name} 的详细介绍`}>
+              <div className="portrait-wrap">
+                <img src={member.image} alt="" />
+                <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
+                <span className="open-label">READ MORE ↗</span>
+              </div>
+              <div className="card-copy">
+                <div><h3>{member.name}{member.english && <small>{member.english}</small>}</h3><p>{member.line}</p></div>
+                <div className="tags">{member.tags.map((tag) => <span key={tag}>#{tag}</span>)}</div>
+              </div>
+              <span className={`identity-badge card-identity ${identityClass(member.identity)}`}>{member.identity}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="section-heading student-heading">
+          <div><p className="kicker">MEET THE CREW</p><h2>认识组仔女</h2></div>
           <p>按兴趣筛选，找到你的同好。<br />点击成员卡片，阅读更多自我介绍。</p>
         </div>
         <div className="filter-row" role="group" aria-label="按兴趣筛选成员">
@@ -101,7 +148,7 @@ export default function Home() {
                   <div><h3>{member.name}{member.english && <small>{member.english}</small>}</h3><p>{member.line}</p></div>
                   <div className="tags">{member.tags.map((tag) => <span key={tag}>#{tag}</span>)}</div>
                 </div>
-                <span className={`identity-badge card-identity ${member.identity === "组女" ? "identity-girl" : "identity-boy"}`}>{member.identity}</span>
+                <span className={`identity-badge card-identity ${identityClass(member.identity)}`}>{member.identity}</span>
               </button>
             );
           })}
@@ -119,7 +166,7 @@ export default function Home() {
             <button className="modal-close" onClick={() => setSelected(null)} aria-label="关闭介绍">×</button>
             <div className="modal-image"><img src={selected.image} alt={`${selected.name} 的完整自我介绍`} /></div>
             <div className="modal-copy">
-              <p className="kicker modal-kicker"><span className={`identity-badge ${selected.identity === "组女" ? "identity-girl" : "identity-boy"}`}>{selected.identity}</span> HELLO, I AM</p>
+              <p className="kicker modal-kicker"><span className={`identity-badge ${identityClass(selected.identity)}`}>{selected.identity}</span> HELLO, I AM</p>
               <h2 id="profile-title">{selected.name}<small>{selected.english}</small></h2>
               <p className="modal-line">{selected.line}</p>
               <p className="modal-intro">{selected.intro}</p>
