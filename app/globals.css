@@ -57,9 +57,10 @@ h1 em:after { content:""; position:absolute; left:-2%; right:-4%; bottom:-8px; h
 .portrait-wrap img { width:100%; height:100%; object-fit:cover; transition:transform .45s ease; }
 .member-card:hover img { transform:scale(1.025); }
 .identity-badge { display:inline-grid; place-items:center; padding:6px 10px; color:var(--ink); border:2px solid var(--ink); box-shadow:2px 2px 0 var(--ink); font-family:"Kaiti SC",KaiTi,"STKaiti",cursive; font-size:14px; font-weight:700; line-height:1; white-space:nowrap; transform:rotate(-5deg); }
-.portrait-wrap>.identity-badge { position:absolute; z-index:1; right:11px; bottom:11px; }
+.card-identity { position:absolute; z-index:3; right:16px; bottom:23px; }
 .identity-boy { background:#c9e5f2; }
 .identity-girl { background:#f7d1ca; transform:rotate(4deg); }
+.identity-badge.card-identity { transform:none; }
 .card-number { position:absolute; top:11px; right:11px; display:grid; place-items:center; width:40px; height:38px; border:2px solid var(--ink); border-radius:47% 53% 50% 45%; background:var(--gold); box-shadow:2px 2px 0 var(--ink); font-family:"Comic Sans MS",cursive; font-size:12px; font-weight:800; transform:rotate(6deg); }
 .open-label { position:absolute; left:12px; bottom:11px; padding:8px 10px; color:var(--paper); background:var(--red); border:2px solid var(--ink); box-shadow:2px 2px 0 var(--ink); font-size:9px; font-weight:800; letter-spacing:.12em; opacity:0; transform:translateY(5px) rotate(-2deg); transition:opacity .25s ease,transform .25s ease; }
 .member-card:hover .open-label,.member-card:focus-visible .open-label { opacity:1; transform:none; }
@@ -67,7 +68,7 @@ h1 em:after { content:""; position:absolute; left:-2%; right:-4%; bottom:-8px; h
 .card-copy h3 { margin:0 0 7px; font-family:"Kaiti SC",KaiTi,"STKaiti",cursive; font-size:29px; font-weight:700; }
 .card-copy h3 small { margin-left:9px; color:var(--blue); font-family:Arial,sans-serif; font-size:11px; font-weight:700; letter-spacing:.06em; }
 .card-copy p { margin:0; color:rgba(9,38,61,.65); font-size:12px; }
-.tags { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:6px; max-width:none; margin-top:18px; }
+.tags { display:flex; flex-wrap:wrap; justify-content:flex-start; gap:6px; max-width:none; margin-top:18px; padding-right:58px; }
 .tags span { padding:5px 8px; background:#dcebdc; border:1px solid rgba(23,58,89,.38); font-size:10px; white-space:nowrap; transform:rotate(-1deg); }
 .tags span:nth-child(even) { background:#f7d9d0; transform:rotate(1deg); }
 footer { position:relative; display:flex; align-items:flex-end; justify-content:space-between; padding:90px 4vw 60px; color:var(--paper); background:var(--ink); border-top:7px solid var(--gold); overflow:hidden; }

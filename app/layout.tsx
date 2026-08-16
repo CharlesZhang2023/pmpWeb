@@ -14,17 +14,17 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "HKUST 新生 12 组｜“12”生笑！",
-  description: "认识 HKUST 新生 12 组的二十二位成员，在山海之间开启我们的科大故事。",
+  description: "认识 HKUST 新生 12 组的二十三位成员，在山海之间开启我们的科大故事。",
   metadataBase: new URL("https://hkust-group-12-2030.charles2023.chatgpt.site"),
   openGraph: {
     title: "HKUST 新生 12 组｜“12”生笑！",
-    description: "二十二种性格，同一个新起点。在山海之间，开始我们的科大故事。",
+    description: "二十三种性格，同一个新起点。在山海之间，开始我们的科大故事。",
     images: [{ url: "/og.png", width: 1536, height: 1024, alt: "HKUST 新生 12 组手绘纪念册封面" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "HKUST 新生 12 组｜“12”生笑！",
-    description: "二十二种性格，同一个新起点。在山海之间，开始我们的科大故事。",
+    description: "二十三种性格，同一个新起点。在山海之间，开始我们的科大故事。",
     images: ["/og.png"],
   },
 };

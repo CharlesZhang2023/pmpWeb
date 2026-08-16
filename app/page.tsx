@@ -36,6 +36,7 @@ const members: Member[] = [
   { name: "黄政霖", english: "Andy", identity: "组仔", line: "香港 × 上海 · ENGG + AI", image: "/members/huang-zhenglin.jpg", categories: ["音乐", "游戏", "创作", "探索", "运动"], tags: ["指弹吉他", "军模", "摄影"], intro: "出生于香港、在上海长大，就读 Engineering with AI。喜欢指弹吉他、军模和拍摄建筑与交通工具，也玩 DCS World、CS2、东方 Project 和 Minecraft；闲时会做饭、骑车或在城市里随意游走。" },
   { name: "俞雅萱", identity: "组女", line: "苏州 · MAEC", image: "/members/yu-yaxuan.jpg", categories: ["音乐", "运动", "游戏"], tags: ["钢琴", "羽毛球", "滑板"], intro: "来自苏州的 ESFJ，爱好广泛：钢琴、羽毛球、舞蹈、围棋和滑板都愿意玩。还想尝试更多运动和乐器，游戏方面也欢迎大家随时组队。" },
   { name: "厉米馨", identity: "组女", line: "上海 · ENGG + AI", image: "/members/li-mixin.jpg", categories: ["游戏", "探索"], tags: ["Steam", "番剧", "密室"], intro: "来自上海，A-Level 背景，是 ENGG + AI 的 ENFJ 新生。喜欢 Steam 游戏、番剧、剧本杀和密室，也会关注二次元、内娱与韩娱，欢迎大家来找她玩。" },
+  { name: "杜菁慧", identity: "组女", line: "上海 · Economics", image: "/members/du-jinghui.png", categories: ["创作", "音乐", "游戏", "探索"], tags: ["摄影", "吉他", "Livehouse"], intro: "在上海生活和长大的 Econ 新生。喜欢摄影、烘焙、单机游戏、唱歌和音乐剧，最近正在学吉他，也爱去 Livehouse 和演唱会；很愿意尝试新的爱好，期待和大家成为好朋友。" },
 ];
 
 const filters = ["全部", "音乐", "运动", "探索", "创作", "游戏"];
@@ -63,18 +64,18 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow"><span /> CLASS OF 2030 · NEW BEGINNINGS</p>
           <h1>“12”<br /><em>生笑！</em></h1>
-          <p className="hero-note">二十二种性格，同一个新起点。<br />在山海之间，开始我们的科大故事。</p>
+          <p className="hero-note">二十三种性格，同一个新起点。<br />在山海之间，开始我们的科大故事。</p>
         </div>
         <div className="hero-mark" aria-hidden="true">
           <span>1</span><span>2</span>
-          <small>二十二位新生<br />一个大家庭</small>
+          <small>二十三位新生<br />一个大家庭</small>
         </div>
       </section>
 
       <section className="manifesto" aria-label="团队介绍">
         <p>FROM EVERYWHERE</p>
         <h2>来自不同城市，奔赴同一片山海。</h2>
-        <div className="stats"><span><b>22</b> 位新生</span><span><b>14+</b> 座城市</span><span><b>∞</b> 种可能</span></div>
+        <div className="stats"><span><b>23</b> 位新生</span><span><b>14+</b> 座城市</span><span><b>∞</b> 种可能</span></div>
       </section>
 
       <section className="members" id="members">
@@ -93,7 +94,6 @@ export default function Home() {
               <button className="member-card" key={member.name} onClick={() => setSelected(member)} aria-label={`查看 ${member.name} 的详细介绍`}>
                 <div className="portrait-wrap">
                   <img src={member.image} alt="" />
-                  <span className={`identity-badge ${member.identity === "组女" ? "identity-girl" : "identity-boy"}`}>{member.identity}</span>
                   <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
                   <span className="open-label">READ MORE ↗</span>
                 </div>
@@ -101,6 +101,7 @@ export default function Home() {
                   <div><h3>{member.name}{member.english && <small>{member.english}</small>}</h3><p>{member.line}</p></div>
                   <div className="tags">{member.tags.map((tag) => <span key={tag}>#{tag}</span>)}</div>
                 </div>
+                <span className={`identity-badge card-identity ${member.identity === "组女" ? "identity-girl" : "identity-boy"}`}>{member.identity}</span>
               </button>
             );
           })}
