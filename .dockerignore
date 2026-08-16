@@ -1,0 +1,11 @@
+.git
+.gitignore
+.next
+.vinext
+.wrangler
+node_modules
+outputs
+work
+tmp
+npm-debug.log*
+.DS_Store
