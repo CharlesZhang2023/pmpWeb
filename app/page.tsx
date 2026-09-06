@@ -278,7 +278,7 @@ export default function Home() {
       <footer className="home-footer">
         <div><span className="footer-number">12</span><p>WELCOME TO<br />OUR NEXT CHAPTER</p></div>
         <p>HKUST · CLASS OF 2030<br />GROUP 12</p>
-        <a className="footer-admin" href="/admin/">后台</a>
+        <span className="footer-admin"><a href="/roster/" style={{ marginRight: 20 }}>名单</a><a href="/admin/">后台</a></span>
         <small className="footer-version">V2.0</small>
       </footer>
 

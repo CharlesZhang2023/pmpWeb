@@ -106,6 +106,12 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, { authenticated: true });
     }
     if (!authenticated(req)) throw fail(401, '请先输入管理口令。');
+    if (pathname === '/api/roster' && req.method === 'PATCH') {
+      const input = JSON.parse((await body(req, 4096)).toString());
+      if (typeof input.name !== 'string' || !input.name.trim() || input.name.length > 120 || !['已收集', '已展示', '未找到介绍', '待核对', '名单外已有介绍'].includes(input.status)) throw fail(400, '名单状态不正确。');
+      await save(draft => { draft.rosterStatuses = { ...draft.rosterStatuses, [input.name]: input.status }; });
+      return json(res, 200, { name: input.name, status: input.status });
+    }
     if (pathname === '/api/session' && req.method === 'DELETE') { res.setHeader('Set-Cookie', 'pmp_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'); return json(res, 200, { ok: true }); }
     const match = /^\/api\/(photos|resources)(?:\/([a-zA-Z0-9-]+))?$/.exec(pathname);
     if (!match) throw fail(404, '接口不存在');

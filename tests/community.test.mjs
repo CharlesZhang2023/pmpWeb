@@ -24,6 +24,13 @@ test('password gate, uploads, edits, deletion, and persistent data', async () =>
     assert.match(login.headers.get('set-cookie'), /HttpOnly/);
     const cookie = login.headers.get('set-cookie').split(';')[0];
     const headers = { Origin: base, Cookie: cookie };
+    const rosterBody = JSON.stringify({ name: '测试成员', status: '已收集' });
+    assert.equal((await fetch(base + '/api/roster', { method: 'PATCH', headers: { Origin: base }, body: rosterBody })).status, 401);
+    assert.equal((await fetch(base + '/api/roster', { method: 'PATCH', headers: { ...headers, Origin: 'https://evil.example' }, body: rosterBody })).status, 403);
+    assert.equal((await fetch(base + '/api/roster', { method: 'PATCH', headers, body: rosterBody })).status, 200);
+    assert.equal((await (await fetch(base + '/api/content')).json()).rosterStatuses['测试成员'], '已收集');
+    assert.equal(JSON.parse(await readFile(path.join(dir, 'content.json'), 'utf8')).rosterStatuses['测试成员'], '已收集');
+    assert.equal((await fetch(base + '/api/roster', { method: 'PATCH', headers, body: JSON.stringify({ name: '测试成员', status: '错误状态' }) })).status, 400);
     assert.equal((await fetch(base + '/api/resources/seed-guide', { method: 'DELETE', headers: { ...headers, Origin: 'https://evil.example' } })).status, 403);
     const image = await sharp({ create: { width: 20, height: 20, channels: 3, background: '#307aa0' } }).png().toBuffer();
     const form = new FormData(); form.set('title', 'Test photo'); form.set('file', new Blob([image], { type: 'image/png' }), 'test.png');
