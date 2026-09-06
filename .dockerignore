@@ -9,3 +9,5 @@ work
 tmp
 npm-debug.log*
 .DS_Store
+data
+.env*

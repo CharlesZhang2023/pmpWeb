@@ -1,0 +1,95 @@
+{
+  "photos": [
+    {
+      "id": "seed-photo-1",
+      "title": "相聚的片刻 1",
+      "description": "",
+      "category": "我们的相聚",
+      "date": "",
+      "image": "/community-seed/seed-photo-1.jpg",
+      "thumbnail": "/community-seed/seed-photo-1.webp"
+    },
+    {
+      "id": "seed-photo-2",
+      "title": "相聚的片刻 2",
+      "description": "",
+      "category": "我们的相聚",
+      "date": "",
+      "image": "/community-seed/seed-photo-2.jpg",
+      "thumbnail": "/community-seed/seed-photo-2.webp"
+    },
+    {
+      "id": "seed-photo-3",
+      "title": "相聚的片刻 3",
+      "description": "",
+      "category": "我们的相聚",
+      "date": "",
+      "image": "/community-seed/seed-photo-3.jpg",
+      "thumbnail": "/community-seed/seed-photo-3.webp"
+    },
+    {
+      "id": "seed-photo-4",
+      "title": "相聚的片刻 4",
+      "description": "",
+      "category": "我们的相聚",
+      "date": "",
+      "image": "/community-seed/seed-photo-4.jpg",
+      "thumbnail": "/community-seed/seed-photo-4.webp"
+    },
+    {
+      "id": "seed-photo-5",
+      "title": "相聚的片刻 5",
+      "description": "",
+      "category": "我们的相聚",
+      "date": "",
+      "image": "/community-seed/seed-photo-5.jpg",
+      "thumbnail": "/community-seed/seed-photo-5.webp"
+    },
+    {
+      "id": "seed-photo-6",
+      "title": "相聚的片刻 6",
+      "description": "",
+      "category": "我们的相聚",
+      "date": "",
+      "image": "/community-seed/seed-photo-6.jpg",
+      "thumbnail": "/community-seed/seed-photo-6.webp"
+    },
+    {
+      "id": "seed-photo-7",
+      "title": "相聚的片刻 7",
+      "description": "",
+      "category": "我们的相聚",
+      "date": "",
+      "image": "/community-seed/seed-photo-7.jpg",
+      "thumbnail": "/community-seed/seed-photo-7.webp"
+    },
+    {
+      "id": "seed-photo-8",
+      "title": "相聚的片刻 8",
+      "description": "",
+      "category": "我们的相聚",
+      "date": "",
+      "image": "/community-seed/seed-photo-8.jpg",
+      "thumbnail": "/community-seed/seed-photo-8.webp"
+    }
+  ],
+  "resources": [
+    {
+      "id": "seed-pastpaper",
+      "title": "Pastpaper 下载",
+      "description": "按课程查找历年试卷，准备复习时可以从这里开始。",
+      "category": "学习与选课",
+      "date": "",
+      "url": "https://petergao.cc/ustpastpaper/index.php"
+    },
+    {
+      "id": "seed-guide",
+      "title": "科大常用网站与 App 汇总",
+      "description": "2023 版资料，涵盖学习与校园生活。部分链接或服务可能已有更新，请以官方最新信息为准。",
+      "category": "校园生活",
+      "date": "",
+      "url": "/community-seed/hkust-guide-2023.pdf",
+      "file": true
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { CommunityNav } from './community';
 
 type Member = {
   name: string;
@@ -202,10 +203,7 @@ export default function Home() {
 
   return (
     <main>
-      <header className="site-header">
-        <a className="brand" href="#top" aria-label="返回首页">HKUST · GROUP 12</a>
-        <nav aria-label="主导航"><a className="nav-link" href="#members">认识我们 <span>↘</span></a></nav>
-      </header>
+      <CommunityNav current="/" />
 
       <section className="hero" id="top">
         <div className="hero-copy">
