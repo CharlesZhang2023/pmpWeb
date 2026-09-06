@@ -275,9 +275,10 @@ export default function Home() {
         </div>
       </section>
 
-      <footer>
+      <footer className="home-footer">
         <div><span className="footer-number">12</span><p>WELCOME TO<br />OUR NEXT CHAPTER</p></div>
         <p>HKUST · CLASS OF 2030<br />GROUP 12</p>
+        <a className="footer-admin" href="/admin/">后台</a>
       </footer>
 
       {selected && (

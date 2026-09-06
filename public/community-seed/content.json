@@ -2,7 +2,7 @@
   "photos": [
     {
       "id": "seed-photo-1",
-      "title": "相聚的片刻 1",
+      "title": "维港岸边的大合照",
       "description": "",
       "category": "我们的相聚",
       "date": "",
@@ -11,7 +11,7 @@
     },
     {
       "id": "seed-photo-2",
-      "title": "相聚的片刻 2",
+      "title": "《Cinderella》谢幕时刻",
       "description": "",
       "category": "我们的相聚",
       "date": "",
@@ -20,7 +20,7 @@
     },
     {
       "id": "seed-photo-3",
-      "title": "相聚的片刻 3",
+      "title": "沙盘里的山海校园",
       "description": "",
       "category": "我们的相聚",
       "date": "",
@@ -29,7 +29,7 @@
     },
     {
       "id": "seed-photo-4",
-      "title": "相聚的片刻 4",
+      "title": "为相聚碰个杯",
       "description": "",
       "category": "我们的相聚",
       "date": "",
@@ -38,7 +38,7 @@
     },
     {
       "id": "seed-photo-5",
-      "title": "相聚的片刻 5",
+      "title": "聚餐后的比心大合照",
       "description": "",
       "category": "我们的相聚",
       "date": "",
@@ -47,7 +47,7 @@
     },
     {
       "id": "seed-photo-6",
-      "title": "相聚的片刻 6",
+      "title": "维港边，一起比个心",
       "description": "",
       "category": "我们的相聚",
       "date": "",
@@ -56,7 +56,7 @@
     },
     {
       "id": "seed-photo-7",
-      "title": "相聚的片刻 7",
+      "title": "粉色卷发的新造型",
       "description": "",
       "category": "我们的相聚",
       "date": "",
@@ -65,7 +65,7 @@
     },
     {
       "id": "seed-photo-8",
-      "title": "相聚的片刻 8",
+      "title": "家居卖场里的合影",
       "description": "",
       "category": "我们的相聚",
       "date": "",
@@ -90,6 +90,238 @@
       "date": "",
       "url": "/community-seed/hkust-guide-2023.pdf",
       "file": true
+    },
+    {
+      "id": "guide-site-1",
+      "title": "学生门户 Student Intranet",
+      "url": "https://hkust.edu.hk/stu_intranet/",
+      "category": "学籍与账号",
+      "description": "学生中心、课程信息与校园系统入口。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-2",
+      "title": "Student Center",
+      "url": "https://hkust.edu.hk/stu_intranet/",
+      "category": "学籍与账号",
+      "description": "经学生门户进入，用于选课、缴费、成绩及成绩单。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-3",
+      "title": "课程时间与名额",
+      "url": "https://w5.ab.ust.hk/wcq/cgi-bin/2310/",
+      "category": "学习与选课",
+      "description": "查看课程安排与名额。原文链接对应 2023 秋季，请切换到所需学期。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-4",
+      "title": "Timetable Planner 排课工具",
+      "url": "https://admlu65.ust.hk/",
+      "category": "学习与选课",
+      "description": "安排课表并在选课阶段准备课程购物车。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-5",
+      "title": "期末考试时间表",
+      "url": "https://w5.ab.ust.hk/wex/cgi-bin/2230/",
+      "category": "学习与选课",
+      "description": "原文历史学期考试安排，查询当前考试请从学生门户进入。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-6",
+      "title": "Canvas",
+      "url": "https://canvas.ust.hk/",
+      "category": "学习与选课",
+      "description": "课程材料、作业提交和测验平台。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-7",
+      "title": "研究生 PDC 课程",
+      "url": "https://w5.ab.ust.hk/cgi-bin/std_cgi.sh/WService=broker_ak_p/prg/akdc_stdt_main.r",
+      "category": "研究与升学",
+      "description": "研究型研究生查看、选择 PDC 课程及完成进度。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-8",
+      "title": "校历（2023–2024）",
+      "url": "https://registry.hkust.edu.hk/calendar_dates/dates23-24confirmed.pdf",
+      "category": "学习与选课",
+      "description": "原文所附 2023–2024 校历，仅供历史参考；最新校历请查询教务处。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-9",
+      "title": "Research Output System",
+      "url": "https://w5.ab.ust.hk/jsak/",
+      "category": "研究与升学",
+      "description": "研究型研究生查看科研产出。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-10",
+      "title": "科大图书馆",
+      "url": "https://library.hkust.edu.hk/",
+      "category": "学习与选课",
+      "description": "查找图书和文献、电子资源、研讨间及图书馆活动。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-11",
+      "title": "科大邮箱 Outlook",
+      "url": "https://outlook.office.com/mail/",
+      "category": "学籍与账号",
+      "description": "网页版邮箱，查看学校通知与课程邮件。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-12",
+      "title": "科大教务处",
+      "url": "https://registry.hkust.edu.hk/",
+      "category": "学籍与账号",
+      "description": "注册、成绩单、学分转换及学籍事务。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-13",
+      "title": "科大 ITSC",
+      "url": "https://itsc.hkust.edu.hk/",
+      "category": "学籍与账号",
+      "description": "校园网络、VPN、账号与多步验证技术支持。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-14",
+      "title": "霍英东研究生院",
+      "url": "https://fytgs.hkust.edu.hk/",
+      "category": "研究与升学",
+      "description": "研究生招生、奖助学金及毕业要求。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-15",
+      "title": "科大研究生项目",
+      "url": "https://fytgs.hkust.edu.hk/programs",
+      "category": "研究与升学",
+      "description": "研究生项目简介、课程与毕业要求。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-16",
+      "title": "校内诊所",
+      "url": "https://hseo.hkust.edu.hk/clinic",
+      "category": "校园生活",
+      "description": "查询校内诊所服务、开放时间和联系方式。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-17",
+      "title": "运动设施预约",
+      "url": "https://w6.ab.ust.hk/fbs_user/html/main.htm",
+      "category": "运动与设施",
+      "description": "体育场馆及运动设施预约入口。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-18",
+      "title": "健身房预约",
+      "url": "https://fitness-booking.hkust.edu.hk/",
+      "category": "运动与设施",
+      "description": "预约室内健身房使用时段。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-19",
+      "title": "Faculty Profiles 教师档案",
+      "url": "https://facultyprofiles.hkust.edu.hk/",
+      "category": "研究与升学",
+      "description": "查询教师介绍与研究方向。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-20",
+      "title": "校内导航 Path Advisor",
+      "url": "http://pathadvisor.ust.hk/",
+      "category": "交通与地图",
+      "description": "查找教室及校园内的步行路线。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-21",
+      "title": "巴士站实时画面",
+      "url": "http://liveview.ust.hk/busstop/index.html",
+      "category": "交通与地图",
+      "description": "原文提供的南北门巴士站实时画面入口。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-22",
+      "title": "科大校园地图",
+      "url": "http://publish.ust.hk/univ/maps/Campus_Map_Color.pdf",
+      "category": "交通与地图",
+      "description": "原文附校园地图 PDF，供查找校园地点参考。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-23",
+      "title": "科大模板下载",
+      "url": "https://mtpc.hkust.edu.hk/resources/templates",
+      "category": "实用工具",
+      "description": "科大 PPT、海报及虚拟背景等模板。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-24",
+      "title": "校园商店与餐饮开放时间",
+      "url": "https://cso.ust.hk/special-opening-hours",
+      "category": "校园生活",
+      "description": "查询食堂、超市及其他校园设施营业时间。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-25",
+      "title": "香港科技大学（广州）",
+      "url": "https://hkust-gz.edu.cn/",
+      "category": "研究与升学",
+      "description": "港科大（广州）官方网站与相关资讯。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-26",
+      "title": "运动设施开放情况",
+      "url": "https://dst.hkust.edu.hk/eng/detail.php?catid=14&sid=116&tid=220",
+      "category": "运动与设施",
+      "description": "原文提供的运动场地与设施开放情况页面。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-27",
+      "title": "校园服务联系方式",
+      "url": "https://itsc.hkust.edu.hk/campus-contacts",
+      "category": "校园生活",
+      "description": "校园服务、设施及相关部门联络信息。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-28",
+      "title": "UST Space 课程评价",
+      "url": "https://ust.space",
+      "category": "学习与选课",
+      "description": "浏览和分享课程、教师评价。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
+    },
+    {
+      "id": "guide-site-29",
+      "title": "SFQ 教学反馈结果",
+      "url": "http://sfq.ust.hk/results/",
+      "category": "学习与选课",
+      "description": "查询历年学生课程与教学反馈。（摘自 2023 版汇总，链接及服务以官网为准。）",
+      "date": ""
     }
   ]
 }

@@ -32,7 +32,7 @@ export function useContent() {
 }
 
 export function CommunityNav({ current }: { current: string }) {
-  return <header className="site-header community-nav"><a className="brand" href="/">HKUST · GROUP 12</a><nav aria-label="主导航">{[['/', '认识我们'], ['/gallery/', '相片集'], ['/resources/', '扩展资源']].map(([href, title]) => <a href={href} key={href} aria-current={current === href ? 'page' : undefined}>{title}</a>)}<a className="manage-link" href="/admin/">组家长后台</a></nav></header>;
+  return <header className="site-header community-nav"><a className="brand" href="/">HKUST · GROUP 12</a><nav aria-label="主导航">{[['/', '认识我们'], ['/gallery/', '相片集'], ['/resources/', '扩展资源']].map(([href, title]) => <a href={href} key={href} aria-current={current === href ? 'page' : undefined}>{title}</a>)}</nav></header>;
 }
 
 function PhotoViewer({ photos, initial, close }: { photos: Entry[]; initial: number; close: () => void }) {

@@ -16,7 +16,7 @@ test('password gate, uploads, edits, deletion, and persistent data', async () =>
     for (const route of ['/', '/gallery/', '/resources/', '/admin/']) assert.equal((await fetch(base + route)).status, 200, route);
     const initial = await (await fetch(base + '/api/content')).json();
     assert.equal(initial.photos.length, 8);
-    assert.equal(initial.resources.length, 2);
+    assert.equal(initial.resources.length, 31);
     assert.equal((await fetch(base + '/api/resources/seed-guide', { method: 'DELETE', headers: { Origin: base } })).status, 401);
     assert.equal((await fetch(base + '/api/session', { method: 'POST', headers: { Origin: base, 'Content-Type': 'application/json' }, body: JSON.stringify({ passphrase: 'wrong' }) })).status, 401);
     const login = await fetch(base + '/api/session', { method: 'POST', headers: { Origin: base, 'Content-Type': 'application/json' }, body: JSON.stringify({ passphrase: 'test-only' }) });
