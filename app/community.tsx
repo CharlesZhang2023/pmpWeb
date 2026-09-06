@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import './community.css';
+import { ScatteredPhotos } from './scattered-photos';
 
 export type Entry = { id: string; title: string; description: string; category: string; date: string; image?: string; thumbnail?: string; url?: string; file?: boolean };
 export type Content = { photos: Entry[]; resources: Entry[] };
@@ -75,9 +76,9 @@ export function Gallery() {
   const [view, setView] = useState('手账');
   const photos = content.photos.filter(item => album === '全部' || item.category === album);
   return <><CommunityNav current="/gallery/" /><main className="community-page"><section className="community-intro"><p className="handwritten">把日子留在这里</p><h1>我们的相片集<span className="scribble-star" aria-hidden="true">✳</span></h1><p>海边的风、一起走过的路，还有镜头里笑着的我们。<br />翻翻这些照片，重温相聚的片刻。</p></section>
-    <div className="community-toolbar"><div className="album-tabs" aria-label="选择相册">{['全部', ...new Set(content.photos.map(p => p.category))].map(name => <button key={name} aria-pressed={album === name} onClick={() => setAlbum(name)}>{name}</button>)}</div><div className="view-switch" aria-label="照片排列方式">{['手账', '整齐'].map(name => <button key={name} aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}</div></div>
+    <div className="community-toolbar"><div className="album-tabs" aria-label="选择相册">{['全部', ...new Set(content.photos.map(p => p.category))].map(name => <button key={name} aria-pressed={album === name} onClick={() => setAlbum(name)}>{name}</button>)}</div><div className="view-switch" aria-label="照片排列方式">{['手账', '整齐', '随手摊开'].map(name => <button key={name} aria-pressed={view === name} onClick={() => setView(name)}>{name}</button>)}</div></div>
     {loading && <p role="status">正在翻开相册…</p>}{error && <p role="alert">{error}</p>}{!loading && !error && !photos.length && <p className="empty-note">这一页还留着空白，等我们一起填满。</p>}
-    <div className={`scrapbook ${view === '整齐' ? 'tidy' : ''}`}>{photos.map((photo, index) => <button className="memory-photo" key={photo.id} onClick={() => setSelected(index)} aria-label={`放大查看：${photo.title}`}><div className="memory-image"><img src={photo.thumbnail} alt={photo.title} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" /></div><div className="memory-caption"><span>{photo.category}</span><h2>{photo.title}</h2>{photo.date && <time>{photo.date}</time>}</div></button>)}</div>
+    {view === '随手摊开' && photos.length > 0 ? <ScatteredPhotos key={album} photos={photos} onOpen={setSelected} /> : <div className={`scrapbook ${view === '整齐' ? 'tidy' : ''}`}>{photos.map((photo, index) => <button className="memory-photo" key={photo.id} onClick={() => setSelected(index)} aria-label={`放大查看：${photo.title}`}><div className="memory-image"><img src={photo.thumbnail} alt={photo.title} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" /></div><div className="memory-caption"><span>{photo.category}</span><h2>{photo.title}</h2>{photo.date && <time>{photo.date}</time>}</div></button>)}</div>}
     <p className="page-end handwritten">故事还在继续，下一张见。</p></main>{selected !== null && photos.length > 0 && <PhotoViewer photos={photos} initial={selected} close={() => setSelected(null)} />}</>;
 }
 
