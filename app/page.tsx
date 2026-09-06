@@ -211,18 +211,18 @@ export default function Home() {
         <div className="hero-copy">
           <p className="eyebrow"><span /> CLASS OF 2030 · NEW BEGINNINGS</p>
           <h1>“12”<br /><em>生笑！</em></h1>
-          <p className="hero-note">二十三种性格，同一个新起点。<br />在山海之间，开始我们的科大故事。</p>
+          <p className="hero-note">不同的性格，同一个新起点。<br />在山海之间，开始我们的科大故事。</p>
         </div>
         <div className="hero-mark" aria-hidden="true">
           <span>1</span><span>2</span>
-          <small>二十三位新生<br />一个大家庭</small>
+          <small>相聚的新生<br />一个大家庭</small>
         </div>
       </section>
 
       <section className="manifesto" aria-label="团队介绍">
         <p>FROM EVERYWHERE</p>
         <h2>来自不同城市，奔赴同一片山海。</h2>
-        <div className="stats"><span><b>23</b> 位新生</span><span><b>14+</b> 座城市</span><span><b>∞</b> 种可能</span></div>
+        <div className="stats"><span><b>相聚</b> 科大新生</span><span><b>14+</b> 座城市</span><span><b>∞</b> 种可能</span></div>
       </section>
 
       <section className="members" id="members">
@@ -254,7 +254,7 @@ export default function Home() {
         </div>
         <div className="filter-row" role="group" aria-label="按兴趣筛选成员">
           {filters.map((item) => <button key={item} onClick={() => setFilter(item)} className={filter === item ? "active" : ""} aria-pressed={filter === item}>{item}</button>)}
-          <span>{String(visible.length).padStart(2, "0")} MEMBERS</span>
+          <span>MEET THE CREW</span>
         </div>
         <div className="member-grid">
           {visible.map((member) => {
