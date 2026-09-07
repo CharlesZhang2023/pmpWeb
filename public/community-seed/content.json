@@ -322,6 +322,39 @@
       "category": "学习与选课",
       "description": "查询历年学生课程与教学反馈。",
       "date": ""
+    },
+    {
+      "id": "resource-cc-tracker",
+      "title": "USThing 毕业进度 / CC 选课",
+      "description": "查看 CC 课程及毕业要求完成情况。",
+      "category": "学习与选课",
+      "url": "https://app.usthing.xyz/graduation-tracker",
+      "date": ""
+    },
+    {
+      "id": "resource-ust-rankings",
+      "title": "UST Rankings 老师与课程评价",
+      "description": "选课前参考老师与课程评价。",
+      "category": "学习与选课",
+      "url": "https://ust-rankings.com/",
+      "date": ""
+    },
+    {
+      "id": "resource-words-hk",
+      "title": "網上詞典 · 粵典",
+      "description": "查询粤语词汇、读音与用法。",
+      "category": "粤语学习",
+      "url": "https://words.hk/",
+      "date": ""
+    },
+    {
+      "id": "resource-cantonese-workshop",
+      "title": "12組 粵語 Workshop · 大學生活常用短句",
+      "description": "粤语 Workshop 讲义：大学生活常用短句。",
+      "category": "粤语学习",
+      "url": "/community-seed/cantonese-workshop.pdf",
+      "file": true,
+      "date": ""
     }
   ]
 }

@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react';
 import './community.css';
 import { ScatteredPhotos } from './scattered-photos';
 
-export type Entry = { id: string; title: string; description: string; category: string; date: string; image?: string; thumbnail?: string; url?: string; file?: boolean };
+export type Entry = { id: string; title: string; description: string; category: string; date: string; image?: string; thumbnail?: string; url?: string; file?: boolean; preview?: string };
 export type Content = { photos: Entry[]; resources: Entry[] };
 
 export function useContent() {
@@ -84,10 +84,29 @@ export function Gallery() {
 
 export function Resources() {
   const { content, loading, error } = useContent();
+  const shelf = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('全部');
+  useEffect(() => {
+    const container = shelf.current;
+    if (!container || typeof ResizeObserver === 'undefined') return;
+    // Measure the natural-height inner cards, not the grid cells themselves.
+    const resize = () => {
+      for (const cell of Array.from(container.children) as HTMLElement[]) {
+        const card = cell.firstElementChild as HTMLElement;
+        cell.style.gridRowEnd = `span ${Math.ceil(card.getBoundingClientRect().height) + 24}`;
+      }
+      container.classList.add('is-masonry');
+    };
+    const observer = new ResizeObserver(resize);
+    for (const cell of Array.from(container.children)) {
+      if (cell.firstElementChild) observer.observe(cell.firstElementChild);
+    }
+    resize();
+    return () => observer.disconnect();
+  }, [content.resources, query, category]);
   const items = content.resources.filter(r => (category === '全部' || r.category === category) && `${r.title} ${r.description} ${r.category}`.toLowerCase().includes(query.toLowerCase()));
   return <><CommunityNav current="/resources/" /><main className="community-page"><section className="community-intro"><p className="handwritten">组家长的小抽屉</p><h1>科大生活，随手查。</h1><p>把有用的链接和资料收在一起。<br />从准备一门课，到熟悉校园，少一点摸索，多一点从容。</p></section><label className="resource-search"><span>找资料</span><input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="搜索标题、说明或分类" /></label><div className="album-tabs resource-tabs">{['全部', ...new Set(content.resources.map(p => p.category))].map(name => <button key={name} aria-pressed={category === name} onClick={() => setCategory(name)}>{name}</button>)}</div>
     {loading && <p role="status">正在整理资料…</p>}{error && <p role="alert">{error}</p>}{!loading && !error && !items.length && <p className="empty-note">暂时没有找到，换一个关键词试试。</p>}
-    <div className="resource-shelf">{items.map(item => <article key={item.id} className="resource-note"><div className="resource-type"><span>{item.category}</span><span>{item.file ? 'PDF 资料' : '网站链接'}</span></div><h2>{item.title}</h2><p>{item.description}</p>{item.date && <small>资料日期：{item.date}</small>}<a href={item.url} target="_blank" rel="noopener noreferrer">{item.file ? '打开 PDF 资料' : '访问网站'} <span aria-hidden="true">↗</span></a></article>)}</div><p className="page-end">发现失效链接或有好资料？请联系组家长更新。</p></main></>;
+    <div ref={shelf} className="resource-shelf">{items.map(item => <div key={item.id} className="resource-cell"><article className="resource-note"><div className="resource-type"><span>{item.category}</span><span>{item.file ? 'PDF 资料' : '网站链接'}</span></div>{item.preview && <img className="resource-preview" src={item.preview} alt={`${item.title}预览`} loading="lazy" decoding="async" />}<h2>{item.title}</h2><p>{item.description}</p>{item.date && <small>资料日期：{item.date}</small>}<a href={item.url} target="_blank" rel="noopener noreferrer">{item.file ? '打开 PDF 资料' : '访问网站'} <span aria-hidden="true">↗</span></a></article></div>)}</div><p className="page-end">发现失效链接或有好资料？请联系组家长更新。</p></main></>;
 }

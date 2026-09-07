@@ -3,6 +3,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && mkdir /data && chown node:node /data
 COPY server ./server
+COPY scripts/import-additions.mjs ./scripts/import-additions.mjs
 COPY dist/client ./dist/client
 ENV HOST=0.0.0.0 PORT=3001 DATA_DIR=/data COOKIE_SECURE=true
 USER node

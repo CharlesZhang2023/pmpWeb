@@ -2,8 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { CommunityNav } from './community';
+import { ProfileCard, ProfileDialog, type Profile } from './profile-card';
+import './introduce/profile-editor.css';
 
 type Member = {
+  id?: string;
+  thumbnail?: string;
+  legacy?: boolean;
+  family?: boolean;
   name: string;
   english?: string;
   identity: string;
@@ -192,7 +198,12 @@ export default function Home() {
   const [filter, setFilter] = useState("全部");
   const [selected, setSelected] = useState<Member | null>(null);
   useProgressiveImagePreload();
-  const visible = useMemo(() => filter === "全部" ? members : members.filter((member) => member.categories.includes(filter)), [filter]);
+  const [liveProfiles, setLiveProfiles] = useState<Profile[] | null>(null);
+  const [profilesError, setProfilesError] = useState(false);
+  useEffect(() => { let active = true; fetch('/api/profiles', { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(data => { if (active) setLiveProfiles(data); }).catch(() => { if (active) setProfilesError(true); }); return () => { active = false; }; }, []);
+  const parents = liveProfiles ? liveProfiles.filter(p => p.family) : [];
+  const students = useMemo(() => liveProfiles ? liveProfiles.filter(p => !p.family) : [], [liveProfiles]);
+  const visible = useMemo(() => filter === "全部" ? students : students.filter(member => member.categories.includes(filter)), [filter, students]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => event.key === "Escape" && setSelected(null);
@@ -228,22 +239,10 @@ export default function Home() {
           <div><p className="kicker">MEET THE FAMILY</p><h2>认识组家长</h2></div>
           <p>从组 mentor 到组 helper，学长学姐们会陪伴大家适应科大生活。<br />点击卡片，认识 12 组的家长们。</p>
         </div>
-        <p className="family-count">20 GROUP FAMILY</p>
+        <p className="family-count">GROUP FAMILY</p>
+        {!liveProfiles && <p role="status">{profilesError ? '成员介绍暂时无法加载，请刷新重试。' : '正在翻开大家的自我介绍…'}</p>}
         <div className="member-grid family-grid">
-          {groupParents.map((member, index) => (
-            <button className="member-card family-card" key={`${member.identity}-${member.name}`} onClick={() => setSelected(member)} aria-label={`查看${member.identity} ${member.name} 的详细介绍`}>
-              <div className="portrait-wrap">
-                <img src={thumbnailFor(member.image)} alt="" loading={index < 3 ? "eager" : "lazy"} decoding="async" fetchPriority={index < 3 ? "high" : "auto"} />
-                <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
-                <span className="open-label">READ MORE ↗</span>
-              </div>
-              <div className="card-copy">
-                <div><h3>{member.name}{member.english && <small>{member.english}</small>}</h3><p>{member.line}</p></div>
-                <div className="tags">{member.tags.map((tag) => <span key={tag}>#{tag}</span>)}</div>
-              </div>
-              <span className={`identity-badge card-identity ${identityClass(member.identity)}`}>{member.identity}</span>
-            </button>
-          ))}
+          {parents.map((member, index) => <ProfileCard key={member.id || member.name} profile={member} index={index} onOpen={() => setSelected(member)} />)}
         </div>
 
         <div className="section-heading student-heading">
@@ -255,34 +254,20 @@ export default function Home() {
           <span>MEET THE CREW</span>
         </div>
         <div className="member-grid">
-          {visible.map((member) => {
-            const index = members.indexOf(member);
-            return (
-              <button className="member-card" key={member.name} onClick={() => setSelected(member)} aria-label={`查看 ${member.name} 的详细介绍`}>
-                <div className="portrait-wrap">
-                  <img src={thumbnailFor(member.image)} alt="" loading="lazy" decoding="async" />
-                  <span className="card-number">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="open-label">READ MORE ↗</span>
-                </div>
-                <div className="card-copy">
-                  <div><h3>{member.name}{member.english && <small>{member.english}</small>}</h3><p>{member.line}</p></div>
-                  <div className="tags">{member.tags.map((tag) => <span key={tag}>#{tag}</span>)}</div>
-                </div>
-                <span className={`identity-badge card-identity ${identityClass(member.identity)}`}>{member.identity}</span>
-              </button>
-            );
-          })}
+          {visible.map((member, index) => <ProfileCard key={member.id || member.name} profile={member} index={index} onOpen={() => setSelected(member)} />)}
         </div>
       </section>
 
       <footer className="home-footer">
+        <div className="campus-invitation"><span>see you on campus ↗</span><a href="/introduce/" className="introduce-sticker">✿ 我也来介绍一下</a></div>
         <div><span className="footer-number">12</span><p>WELCOME TO<br />OUR NEXT CHAPTER</p></div>
         <p>HKUST · CLASS OF 2030<br />GROUP 12</p>
         <span className="footer-admin"><a href="/roster/" style={{ marginRight: 20 }}>名单</a><a href="/admin/">后台</a></span>
-        <small className="footer-version">V2.0</small>
+        <small className="footer-version">V2.1</small>
       </footer>
 
-      {selected && (
+      {selected && selected.legacy === false && <ProfileDialog profile={selected} onClose={() => setSelected(null)} />}
+      {selected && selected.legacy !== false && (
         <div className="modal-backdrop" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setSelected(null)}>
           <section className="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
             <button className="modal-close" onClick={() => setSelected(null)} aria-label="关闭介绍">×</button>

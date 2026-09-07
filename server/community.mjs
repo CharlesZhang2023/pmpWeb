@@ -1,8 +1,10 @@
+import { authRateLimiter } from './auth-rate-limit.mjs';
 import http from 'node:http';
 import { promises as fs, createReadStream } from 'node:fs';
 import path from 'node:path';
 import { randomBytes, randomUUID, createHmac, timingSafeEqual } from 'node:crypto';
 import sharp from 'sharp';
+import { profilesAPI } from './profiles.mjs';
 
 const root = path.resolve(process.env.STATIC_DIR || 'dist/client');
 const dataDir = path.resolve(process.env.DATA_DIR || 'data/community');
@@ -16,7 +18,7 @@ try { await fs.access(dbPath); } catch {
 const secret = randomBytes(32);
 let content = JSON.parse(await fs.readFile(dbPath, 'utf8'));
 let writing = Promise.resolve();
-const failures = new Map();
+const limitAuth = authRateLimiter();
 const secure = process.env.COOKIE_SECURE === 'true';
 const sign = (s) => createHmac('sha256', secret).update(s).digest('hex');
 const equal = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
@@ -69,21 +71,24 @@ async function serve(req, res, pathname) {
   let file = path.resolve(base, `.${pathname}`);
   if (!file.startsWith(base + path.sep)) { if (pathname === '/') file = path.join(root, 'index.html'); else throw fail(404, '页面不存在'); }
   let stat;
+  const requestedFile = file;
   try { stat = await fs.stat(file); if (stat.isDirectory()) { file = path.join(file, 'index.html'); stat = await fs.stat(file); } }
-  catch { try { file += '.html'; stat = await fs.stat(file); } catch { throw fail(404, '页面不存在'); } }
+  catch { try { file = requestedFile + '.html'; stat = await fs.stat(file); } catch { throw fail(404, '页面不存在'); } }
   if (!stat.isFile()) throw fail(404, '页面不存在');
   const ext = path.extname(file);
   res.writeHead(200, { 'Content-Type': types[ext] || 'application/octet-stream', 'Content-Length': stat.size, 'Cache-Control': ext === '.html' || ext === '.json' ? 'no-cache' : 'public, max-age=604800', ...(ext === '.pdf' ? { 'Content-Disposition': 'inline' } : {}) });
   if (req.method === 'HEAD') res.end(); else createReadStream(file).pipe(res);
 }
 
+const handleProfiles = await profilesAPI({ dataDir, getContent: () => content, save, authenticated, json, fail, body, equal, secure });
 const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Referrer-Policy', 'no-referrer');
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    if (pathname === '/api/content' && req.method === 'GET') return json(res, 200, content);
+    if (pathname === '/api/content' && req.method === 'GET') { const { profiles, ...publicContent } = content; void profiles; return json(res, 200, publicContent); }
+    if (req.method === 'GET' && await handleProfiles(req, res, pathname)) return;
     if (pathname === '/api/session' && req.method === 'GET') return json(res, 200, { authenticated: authenticated(req) });
     if (!pathname.startsWith('/api/')) {
       if (!['GET', 'HEAD'].includes(req.method)) throw fail(405, '不支持的请求');
@@ -92,15 +97,12 @@ const server = http.createServer(async (req, res) => {
     // Browser mutations must originate from this host; no cross-origin API access.
     const origin = req.headers.origin;
     if (!origin || new URL(origin).host !== req.headers.host || req.headers['sec-fetch-site'] === 'cross-site') throw fail(403, '请从本站管理页操作。');
+    if (await handleProfiles(req, res, pathname)) return;
     if (pathname === '/api/session' && req.method === 'POST') {
-      const ip = req.socket.remoteAddress;
+      limitAuth(req, res);
       const now = Date.now();
-      for (const [key, item] of failures) if (item.until < now) failures.delete(key);
-      const entry = failures.get(ip) || { count: 0, until: now + 10 * 60_000 };
-      if (entry.count >= 10) throw fail(429, '尝试次数较多，请 10 分钟后再试。');
       const input = JSON.parse((await body(req, 4096)).toString());
-      if (!equal(String(input.passphrase || ''), password)) { entry.count++; failures.set(ip, entry); throw fail(401, '口令不正确。'); }
-      failures.delete(ip);
+      if (!equal(String(input.passphrase || ''), password)) { throw fail(401, '口令不正确。'); }
       const expires = String(now + 12 * 60 * 60_000);
       res.setHeader('Set-Cookie', `pmp_session=${expires}.${sign(expires)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=43200${secure ? '; Secure' : ''}`);
       return json(res, 200, { authenticated: true });
@@ -113,6 +115,38 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, { name: input.name, status: input.status });
     }
     if (pathname === '/api/session' && req.method === 'DELETE') { res.setHeader('Set-Cookie', 'pmp_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'); return json(res, 200, { ok: true }); }
+    if (pathname === '/api/resources/order' && req.method === 'PATCH') {
+      const { id, direction, ids, baseIds } = JSON.parse((await body(req, 128 * 1024)).toString());
+      if (Array.isArray(ids)) {
+        await save(draft => {
+          const current = draft.resources.map(item => item.id);
+          if (ids.length !== current.length || new Set(ids).size !== ids.length || ids.some(id => typeof id !== 'string' || !current.includes(id))) throw fail(409, '资源列表已变化，请取消后重新进入排序模式。');
+          if (!Array.isArray(baseIds) || JSON.stringify(baseIds) !== JSON.stringify(current)) throw fail(409, '其他管理员已更新顺序，请取消后刷新重试。');
+          const byId = new Map(draft.resources.map(item => [item.id, item]));
+          draft.resources = ids.map(id => byId.get(id));
+        });
+        return json(res, 200, { ok: true });
+      }
+      if (!['up', 'down'].includes(direction)) throw fail(400, '排序方向不正确');
+      await save(draft => { const index = draft.resources.findIndex(item => item.id === id); if (index < 0) throw fail(404, '资源不存在'); const next = index + (direction === 'up' ? -1 : 1); if (next >= 0 && next < draft.resources.length) [draft.resources[index], draft.resources[next]] = [draft.resources[next], draft.resources[index]]; });
+      return json(res, 200, { ok: true });
+    }
+    const previewMatch = /^\/api\/resources\/([a-zA-Z0-9-]+)\/preview$/.exec(pathname);
+    if (previewMatch && req.method === 'POST') {
+      const id = previewMatch[1];
+      if (!content.resources.some(item => item.id === id)) throw fail(404, '资源不存在');
+      const data = await form(req);
+      let preview = '';
+      if (data.get('remove') !== 'true') {
+        const file = data.get('preview');
+        if (!file || typeof file === 'string' || !file.size || file.size > 10 * 1024 * 1024) throw fail(400, '请选择不超过 10 MB 的预览图');
+        const imageId = randomUUID();
+        try { await sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 40000000 }).rotate().resize({ width: 960, height: 720, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(dataDir, 'media', `${imageId}.webp`)); } catch { throw fail(400, '无法读取预览图'); }
+        preview = `/media/${imageId}.webp`;
+      }
+      await save(draft => { const item = draft.resources.find(item => item.id === id); if (!item) throw fail(404, '资源不存在'); if (preview) item.preview = preview; else delete item.preview; });
+      return json(res, 200, { ok: true });
+    }
     const match = /^\/api\/(photos|resources)(?:\/([a-zA-Z0-9-]+))?$/.exec(pathname);
     if (!match) throw fail(404, '接口不存在');
     const [, kind, id] = match;
